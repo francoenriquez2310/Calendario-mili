@@ -302,7 +302,7 @@
 
     /* Puerta bloqueada por fecha futura */
     .door-locked .door-front {
-      opacity: 0.88;
+      opacity: 1;
     }
 
     /* Shake divertido al intentar hacer trampa */
@@ -1619,8 +1619,8 @@
 
       setTimeout(() => {
         openDoorContentModal(item, isFirstTime);
-        renderCalendarGrid(); // Actualizar estado visual de puerta abierta
-      }, 480);
+        renderCalendarGrid();
+      }, 1100);
     }
 
     /**
