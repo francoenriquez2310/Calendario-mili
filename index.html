@@ -266,22 +266,28 @@
     opacity: 1;
     }
 
-    .door-front::before,
+    .door-front {
+  isolation: isolate;
+  z-index: 1;
+  backface-visibility: hidden;
+}
+
+.door-front::before,
 .door-front::after {
   content: "";
   position: absolute;
   z-index: 1;
-
+  pointer-events: none;
+  opacity: 0.48;
   background: linear-gradient(
     90deg,
-    #b8860b,
-    #ffd700,
-    #fff2a8,
-    #ffd700,
-    #b8860b
+    rgba(184, 134, 11, 0.62),
+    rgba(255, 215, 0, 0.58),
+    rgba(255, 242, 168, 0.68),
+    rgba(255, 215, 0, 0.58),
+    rgba(184, 134, 11, 0.62)
   );
-
-  box-shadow: 0 2px 5px rgba(0,0,0,.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .door-front::before {
@@ -298,6 +304,31 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
+}
+
+/* Mantiene icono, número y fecha por delante de las cintas */
+.door-front > * {
+  position: relative;
+  z-index: 2;
+}
+
+.door-number {
+  z-index: 3;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+/* Presenta la fecha como una pequeña etiqueta legible */
+.door-front > div:last-child span {
+  display: inline-block;
+  position: relative;
+  z-index: 3;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 244, 210, 0.32);
+  border-radius: 999px;
+  background: rgba(35, 6, 10, 0.68);
+  color: #fff6dd !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
     /* Número del día por encima de las cintas */
