@@ -789,13 +789,14 @@
      * 5. Puedes modificar libremente los títulos, mensajes, listas y enlaces abajo.
      */
     const CALENDAR_CONFIG = {
-      recipientName: "Mili",
-      senderName: "Franco",
-      timeZone: "America/Lima", // Hora oficial de Lima, Perú (UTC-5)
-      targetMonth: 12,          // Diciembre (12)
-      storageKeyOpened: "mili_franco_adviento_abiertas_v1",
-      storageKeyVouchers: "mili_franco_adviento_vales_v1"
-    };
+  recipientName: "Mili",
+  senderName: "Franco",
+  whatsappNumber: "51998750742",
+  timeZone: "America/Lima",
+  targetMonth: 12,
+  storageKeyOpened: "mili_franco_adviento_abiertas_v1",
+  storageKeyVouchers: "mili_franco_adviento_vales_v1"
+};
 
     const CALENDAR_DATA = [
       // ========================================================================
@@ -2008,23 +2009,32 @@
     document.getElementById("close-door-modal-btn").addEventListener("click", closeDoorContentModal);
     document.getElementById("modal-done-btn").addEventListener("click", closeDoorContentModal);
 
-    function handleRedeemVoucher(code) {
-      const redeemed = toggleVoucherRedeemed(code);
-      const btn = document.getElementById(`redeem-btn-${code}`);
-      if (btn) {
-        if (redeemed) {
-          btn.className =
-            "px-6 py-3 rounded-xl font-bold text-sm transition shadow-md bg-forest-800 text-gold-200 border border-gold-400";
-          btn.textContent = "✅ ¡Vale canjeado! Dile a Franco cuándo usarlo ❤️";
-          launchConfetti(65);
-        } else {
-          btn.className =
-            "px-6 py-3 rounded-xl font-bold text-sm transition shadow-md bg-gradient-to-r from-ruby-800 to-ruby-700 text-white hover:brightness-110";
-          btn.textContent = "🎟️ Canjear este vale con Franco";
-        }
-      }
-    }
+    function handleRedeemVoucher(code, encodedMessage) {
+  const redeemed = toggleVoucherRedeemed(code);
+  const btn = document.getElementById(`redeem-btn-${code}`);
 
+  if (btn) {
+    if (redeemed) {
+      btn.className =
+        "px-6 py-3 rounded-xl font-bold text-sm transition shadow-md bg-forest-800 text-gold-200 border border-gold-400";
+      btn.textContent =
+        "✅ ¡Vale canjeado! Dile a Franco cuándo usarlo ❤️";
+      launchConfetti(65);
+
+      if (encodedMessage) {
+        window.open(
+          `https://wa.me/${CALENDAR_CONFIG.whatsappNumber}?text=${encodedMessage}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      }
+    } else {
+      btn.className =
+        "px-6 py-3 rounded-xl font-bold text-sm transition shadow-md bg-gradient-to-r from-ruby-800 to-ruby-700 text-white hover:brightness-110";
+      btn.textContent = "🎟️ Canjear este vale con Franco";
+    }
+  }
+}
     /**
      * Lightbox para ampliar fotografías
      */
