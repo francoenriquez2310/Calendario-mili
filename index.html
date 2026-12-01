@@ -341,12 +341,40 @@
       box-shadow: 0 0 28px rgba(243, 213, 118, 0.7), inset 0 1px 3px rgba(255, 255, 255, 0.85);
     }
 
-    /* Puerta ya abierta (estado completado) */
-    .door-opened .door-front {
-      filter: brightness(1.06);
-      border-color: #f3d576;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
-    }
+    /* La tapa gira al abrirse */
+.door-card.is-opening .door-front {
+  transform-origin: left center;
+  transform: perspective(9000px) rotateY(-118deg) scaleX(0.98);
+  opacity: 0.95;
+  transition: transform 0.85s cubic-bezier(.18,.75,.25,1),
+              opacity 0.55s ease 0.28s,
+              box-shadow 0.85s ease;
+  box-shadow: 18px 12px 28px rgba(0, 0, 0, 0.58);
+}
+
+/* Después de abrirse, ya no se muestra como caja */
+.door-opened .door-front {
+  display: none;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Interior visible, distinguible y con buen contraste */
+.door-opened .door-interior {
+  background:
+    radial-gradient(circle at 50% 25%, #39755d 0%, #164834 48%, #09261d 100%);
+  border: 2px solid #f3d576;
+  box-shadow:
+    inset 0 0 22px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(243, 213, 118, 0.32);
+  color: #fff6d5;
+}
+
+.door-opened .door-interior span,
+.door-opened .door-interior div {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
 
     /* Puerta bloqueada por fecha futura */
     .door-locked .door-front {
