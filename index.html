@@ -1189,6 +1189,7 @@
           "Mi vida, llegamos al final de estas 24 sorpresas, pero no al final de nuestra historia. Quería que este diciembre tuvieras un motivo para sonreír cada día y recordaras lo especial que eres para mí. Gracias por estos diez años, por tu compañía, por tu amor y por todos los momentos que hemos compartido. Mi deseo para esta Navidad es que sigamos construyendo una vida bonita juntos, que nunca nos falten motivos para reír y que sigamos eligiéndonos. Feliz Navidad, mi amor. Te amo.",
         transcriptFallback:
           "«Feliz Navidad, Mili. Gracias por estos 24 días y por estos 10 años juntos. Mi mejor regalo de Navidad siempre serás tú. Te amo.»",
+        photos: [],
         closingNote: "¡Feliz Navidad, Amor! Gracias por ser el mejor regalo de mi vida. ❤️"
       }
     ];
@@ -1955,14 +1956,18 @@
               Feliz Navidad, Mili. Te amo con toda mi alma, Franco 🎄❤️
             </p>
           </div>
-          <div>
+          ${
+            item.photos && item.photos.length > 0
+              ? `<div>
             <h4 class="font-serif text-lg sm:text-xl font-bold text-ruby-900 text-center mb-3">
               Nuestros momentos en 6 recuerdos ✨
             </h4>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               ${item.photos.map((p) => renderPolaroidPhoto(p)).join("")}
             </div>
-          </div>
+          </div>`
+              : ""
+          }
         `;
       }
 
